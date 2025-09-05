@@ -1,3 +1,5 @@
+export type Language = 'en' | 'hi';
+
 export type Page = 'home' | 'auth' | 'dashboard';
 
 export type UserRole = 'admin' | 'volunteer';

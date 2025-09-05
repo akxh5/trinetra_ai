@@ -2,11 +2,12 @@ import React, { useState } from 'react';
 import { HomePage } from './components/HomePage';
 import { AuthPage } from './components/AuthPage';
 import { Dashboard } from './components/Dashboard';
-import { Page, User, UserRole } from './types';
+import { Page, User, UserRole, Language } from './types';
 
 function App() {
   const [currentPage, setCurrentPage] = useState<Page>('home');
   const [user, setUser] = useState<User | null>(null);
+  const [language, setLanguage] = useState<Language>('en');
 
   const handleLogin = (email: string, role: UserRole) => {
     setUser({ email, role });
@@ -22,13 +23,13 @@ function App() {
   const renderPage = () => {
     switch (currentPage) {
       case 'home':
-        return <HomePage onNavigate={handleNavigate} />;
+        return <HomePage onNavigate={handleNavigate} language={language} onLanguageChange={setLanguage} />;
       case 'auth':
-        return <AuthPage onNavigate={handleNavigate} onLogin={handleLogin} />;
+        return <AuthPage onNavigate={handleNavigate} onLogin={handleLogin} language={language} onLanguageChange={setLanguage} />;
       case 'dashboard':
-        return user ? <Dashboard user={user} onNavigate={handleNavigate} /> : null;
+        return user ? <Dashboard user={user} onNavigate={handleNavigate} language={language} onLanguageChange={setLanguage} /> : null;
       default:
-        return <HomePage onNavigate={handleNavigate} />;
+        return <HomePage onNavigate={handleNavigate} language={language} onLanguageChange={setLanguage} />;
     }
   };
 
